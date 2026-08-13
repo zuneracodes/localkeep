@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Edit memory — {{ memory.title }}{% endblock %}
+{% block window_title %}Edit memory - {{ memory.title }}{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <h1>Edit memory</h1>
+</div>
+<p class="meta">Bank: {{ bank.title if bank else 'Unknown' }}</p>
+<div class="canvas">
+{% if error %}<p class="empty-hint" style="color:#800000">{{ error }}</p>{% endif %}
+<form method="post" action="/memories/{{ memory.id }}">
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" value="{{ memory.title }}" required>
+
+  <label for="event_date">Event date</label>
+  <input type="date" id="event_date" name="event_date" value="{{ memory.event_date }}" required>
+
+  <label for="entities">Tags (optional, comma-separated)</label>
+  <p class="meta field-hint">Help Claude find these memories later — people, projects, topics.</p>
+  <input type="text" id="entities" name="entities" value="{{ entities_str }}">
+
+  <label for="content">Content</label>
+  <textarea id="content" name="content" required>{{ memory.content }}</textarea>
+
+  <div class="actions">
+    <button type="submit" class="primary">Update memory</button>
+    <a class="btn" href="/banks/{{ memory.bank_id }}">Cancel</a>
+  </div>
+</form>
+</div>
+{% endblock %}

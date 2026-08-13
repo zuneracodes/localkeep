@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}New bank — LocalKeep{% endblock %}
+{% block window_title %}New bank - LocalKeep{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <h1>New memory bank</h1>
+</div>
+<div class="canvas">
+{% if error %}<p class="empty-hint" style="color:#800000">{{ error }}</p>{% endif %}
+
+<p class="meta first-run-form-hint">
+  A bank is one timeline you curate — a life chapter, project, or research arc.
+  Start with one topic or period; you can add more banks later.
+  You’ll add dated memories inside it next.
+</p>
+
+<form method="post" action="/banks">
+  <label for="title">Title</label>
+  <input type="text" id="title" name="title" required placeholder="e.g. Summer 2024" value="{{ title or '' }}">
+
+  <label for="description">Description (optional)</label>
+  <input type="text" id="description" name="description" placeholder="Timeline of events" value="{{ description or '' }}">
+
+  <div class="actions">
+    <button type="submit" class="primary">Create bank</button>
+    <a class="btn" href="/banks">Cancel</a>
+  </div>
+</form>
+</div>
+{% endblock %}

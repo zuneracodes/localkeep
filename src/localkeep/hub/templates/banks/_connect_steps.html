@@ -1,0 +1,43 @@
+<p class="meta connect-framing">
+  This is a Claude limitation, not LocalKeep busywork: desktop Claude only loads tools
+  listed in <code>claude_desktop_config.json</code>. Copy → paste → quit Claude once.
+</p>
+<ol class="first-run-steps connect-steps">
+  <li>
+    Keep this Hub running. On macOS, open Finder → <strong>Go → Go to Folder…</strong>
+    (⇧⌘G), paste <code>~/Library/Application Support/Claude/</code>, then open
+    <code>claude_desktop_config.json</code>.
+    (Spotlight won’t find it — <code>Library</code> is hidden.)
+    If the file is missing, create it there as a plain-text JSON file.
+  </li>
+  <li>
+    Add a server named <code>localkeep</code>. If the file already has
+    <code>mcpServers</code>, paste only the <code>localkeep</code> entry into that object.
+    The <code>command</code> path below is resolved for <em>this</em> install:
+  </li>
+</ol>
+<textarea id="mcp-config" class="prompt-box" readonly rows="8">{{ mcp_config_snippet }}</textarea>
+<div class="actions" style="margin-top:8px">
+  <button type="button" class="primary" id="copy-mcp-config">Copy config</button>
+  <span class="meta" id="copy-mcp-status" aria-live="polite"></span>
+</div>
+<ol class="first-run-steps connect-steps" start="3">
+  <li>
+    If you don’t want to type “use LocalKeep” every prompt, Claude has a settings
+    box called <strong>Personal preferences</strong> (Settings → Profile). Paste the
+    LocalKeep instructions below into that box — Claude will then check your banks
+    automatically when a question needs your timeline.
+  </li>
+</ol>
+<textarea id="prefs-snippet" class="prompt-box" readonly rows="8">{{ preferences_snippet }}</textarea>
+<div class="actions" style="margin-top:8px">
+  <button type="button" class="primary" id="copy-prefs">Copy instructions</button>
+  <span class="meta" id="copy-prefs-status" aria-live="polite"></span>
+</div>
+<ol class="first-run-steps connect-steps" start="4">
+  <li>
+    Fully quit Claude (menu → Quit) and reopen. When a LocalKeep tool appears later,
+    choose <strong>Always approve</strong>. Then come back here and refresh —
+    the status above should say <strong>You’re connected</strong>.
+  </li>
+</ol>

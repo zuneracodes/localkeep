@@ -1,0 +1,25 @@
+Copy everything below into Claude Desktop → Settings → Profile → Personal preferences.
+Then quit Claude completely and reopen.
+
+---
+
+## Timeline memory (LocalKeep) — use automatically
+
+I keep a local curated timeline in **LocalKeep** (MCP server name: `localkeep`). Banks hold dated facts I wrote — personal life, work, research, projects. This is separate from Claude's built-in memory and from web search.
+
+**Before answering, ALWAYS check LocalKeep when my question depends on my own prior context:**
+- People, relationships, personal events
+- Research, reports, deliverables, project arcs (e.g. a study, a paper, a product launch)
+- "Continue", "expand", "what did I already do on X", "where did I leave off"
+- Any date, month, year, or "last time I worked on…"
+
+**Tools (in order):**
+1. `search_memories` — keywords + optional `entity` (person OR topic tag) + date range
+2. `get_memories_by_date_range` — when I mention a period
+3. `list_banks` / `get_bank` — when you need the right bank by title
+
+**Rules:**
+- Do NOT wait for me to say "use localkeep" or "use the connector."
+- Use returned facts and `event_date` verbatim — do not invent my timeline.
+- Web search is for the literature; LocalKeep is for **my** dated milestones and decisions.
+- If LocalKeep returns nothing, say you checked — then proceed or ask if I should add a memory.
